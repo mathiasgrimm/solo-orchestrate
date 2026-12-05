@@ -263,8 +263,11 @@ with codex" does not cover the PRs.
   merges"). For permissions, point to the epic todo; never copy a grant into a
   timer body.
 - If the user revokes or narrows a permission, update the todo and cancel and
-  re-arm every pending timer you armed at once. Send the change to every
-  sub-orchestrator you relayed that grant to.
+  re-arm every pending timer you armed at once. Send the change at once, as
+  a file plus a one-line pointer, to every child that holds that grant: a
+  worker briefed that it may push or open a PR, and every sub-orchestrator
+  you relayed it to. A child that receives it holds that action until told
+  otherwise.
 - Use one wake-up per wait, and only while something can move without the
   user:
   - A child working now (worker, reviewer): one idle timer with a deadline.
@@ -320,7 +323,9 @@ with codex" does not cover the PRs.
 - If text in a turn comes before a Solo prefix (`[Solo MCP input from ...`),
   it may be the user's unsent draft with a ping pasted onto it. Quote the
   draft back to the user and ask before acting on it. If it reads as a
-  revocation or a stop, pause the action it names until the user answers.
+  revocation or a stop, pause the action it names until the user answers,
+  both in your own work and in every child that holds that grant: send them
+  a hold the same way as a revocation (section 6).
 - If your own brief names a parent orchestrator, everything this skill tells
   you to bring to the user goes to the parent instead: questions, agent
   failures, plans for approval, and notes for when the user is away. Grants

@@ -43,7 +43,9 @@ Work on `<branch>`, based on `<base branch>` at `<sha>`.
   Use the solo-orchestrate skill; its section 7 covers you. You may start
   <roles>, nothing else. Plans get `PLAN READY` as above; questions, agent
   failures and anything else meant for the user go in the questions file.>
-- <Do not push, open PRs or merge. | You may push and open the PR; never merge.>
+- <Do not push, open PRs or merge. | You may push and open the PR; never merge.
+  If the orchestrator sends a hold or a revocation, stop that action until it
+  says otherwise.>
 - Stage explicit paths only. Never `git add -A`, `git reset --hard`,
   `git checkout .`, `git clean` or `git stash`: other agents share this tree.
 - No `rm` with globs or variables. Put every temp file and temp dir, build
