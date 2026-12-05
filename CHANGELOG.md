@@ -3,6 +3,17 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- Sub-orchestrators never talk to the user: questions, agent failures, plans
+  and away-mode notes go to the parent orchestrator, like a worker's. The
+  worker brief has a variant for them that names the parent and allows
+  starting the agreed roles. Grants the parent relays count as the user's,
+  and the parent passes revocations down.
+- A parent watches a sub-orchestrator with one repeating timer and its marker
+  lines, since an idle timer does not work on an agent that is mostly idle. The
+  timer pauses while a question is open to the user.
+
 ## 0.3.8 - 2026-11-26
 
 - README intro: a Solo disclaimer note and the pipeline as five steps, naming
