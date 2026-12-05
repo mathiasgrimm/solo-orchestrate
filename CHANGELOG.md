@@ -3,6 +3,12 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- Sub-orchestrators never talk to the user: their questions and their workers'
+  go up to the parent orchestrator, like a worker's. The orchestrator suggests
+  lowering other agents' Solo notification level so only it marks unread.
+
 ## 0.3.6 - 2026-11-26
 
 - README screenshot of a real run in Solo, under "How a run works".

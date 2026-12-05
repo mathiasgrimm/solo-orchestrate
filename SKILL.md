@@ -274,6 +274,15 @@ with codex" does not cover the PRs.
   recommendation and costs kept. Workers write questions to a file and wait;
   reviewers put them in their answer. You ask, then send the answers back as a
   file plus a one-line pointer.
+- Sub-orchestrators follow the worker rule. When a track needs its own lead
+  (another repository, its own workers), its brief names you as its parent and
+  says it never talks to the user: it gathers its own and its workers'
+  questions in one file, prints `QUESTIONS READY: <path>`, and waits. Never
+  tell it to put a question "in its output for the user". If your own brief
+  names a parent orchestrator, this applies to you.
+- Only this session should need the user's eyes. Suggest they set every other
+  agent's Solo notification level to Important, so a finished turn between
+  agents does not mark it unread.
 - Relay each consult as it lands: verdict, verified findings, your view.
 - When the user is away: continue within the permissions in the todo, put open
   questions in PR bodies, list follow-ups in the PR body or summary (file them
