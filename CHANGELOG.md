@@ -11,7 +11,8 @@ version, not `main`: `main` holds unreleased work.
   the action it names until the user answers, in the orchestrator and in
   every child that holds that grant.
 - A revocation now reaches every child holding the grant, including a worker
-  allowed to push or open a PR, not only sub-orchestrators.
+  allowed to push or open a PR, not only sub-orchestrators, and each
+  sub-orchestrator passes it down to its own children.
 
 ## 0.4.0 - 2026-12-05
 

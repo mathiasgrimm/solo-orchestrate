@@ -267,7 +267,8 @@ with codex" does not cover the PRs.
   a file plus a one-line pointer, to every child that holds that grant: a
   worker briefed that it may push or open a PR, and every sub-orchestrator
   you relayed it to. A child that receives it holds that action until told
-  otherwise.
+  otherwise, and a sub-orchestrator passes it on to its own children the
+  same way, at once, before anything else.
 - Use one wake-up per wait, and only while something can move without the
   user:
   - A child working now (worker, reviewer): one idle timer with a deadline.
