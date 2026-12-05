@@ -361,12 +361,15 @@ with codex" does not cover the PRs.
 - At the end, reconcile todos (say which work is implemented, which deployed
   and which verified), and close only the processes and cancel only the timers
   you created, by the IDs in your run folder. Other sessions may share the
-  project.
+  project. Never close an agent you handed over. Before closing a
+  sub-orchestrator, wait for it to report that its own workers are closed and
+  its timers cancelled.
 - Then delete the run folder by its absolute path, never with a glob. Agent
   scratch files are never cleaned up otherwise and can reach gigabytes
   (build caches, downloads). Delete it only when all of these hold:
-  - Every agent you started is closed, and every sub-orchestrator has
-    reported that its own workers are closed and its timers cancelled.
+  - Every agent you still manage is closed (not one you handed over), and
+    every sub-orchestrator reported its own workers closed before you closed
+    it.
   - Anything the user should keep, such as a research report, has been moved
     to a place they named. If you asked and have no answer yet, keep the
     folder and say so in your summary.
