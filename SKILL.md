@@ -303,7 +303,9 @@ with codex" does not cover the PRs.
 
   Confirm each running model (ask the agent, or check its launch command)
   before crediting it. Give a missing reviewer its own row, with the reason as
-  its result.
+  its result. Update the table as roles finish; a role still running says
+  Pending. If the tier changed, list each pick: "Tier: Demanding, then
+  Escalation." Write a `|` inside a cell as `\|`.
 - At the end, reconcile todos (say which work is implemented, which deployed
   and which verified), and close only the processes and cancel only the timers
   you created, by the IDs in your scratchpad. Other sessions may share the
