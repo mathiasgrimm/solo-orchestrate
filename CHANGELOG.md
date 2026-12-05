@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
-## Unreleased
+## 0.3.9 - 2026-12-05
 
 - Sub-orchestrators never talk to the user: questions, agent failures, plans
   and away-mode notes go to the parent orchestrator, like a worker's. The
