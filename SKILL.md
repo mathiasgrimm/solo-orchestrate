@@ -288,11 +288,22 @@ with codex" does not cover the PRs.
 - Typical grants: "create a PR and get codex to review", "merge when all
   green", "merge and release once all good". Merging still needs no open
   blockers and green CI. "Don't merge anything" overrides every earlier grant.
-- PR bodies credit every role with its model and effort, including yours:
-  "Implemented by Claude <model> (<effort>). Reviewed by Codex <model>
-  (<effort>). Orchestrated and verified by Claude <model> (<effort>)." Confirm
-  each running model (ask the agent, or check its launch command) before
-  crediting it. Name any reviewer that was missing and why.
+- PR bodies end with a credits table: one row per agent that ran, including
+  you, then the tier on the line below.
+
+  ```markdown
+  | Role | Agent | Model | Effort | Result |
+  | --- | --- | --- | --- | --- |
+  | Implemented | Claude | Opus 5.5 | high | 3 commits |
+  | Reviewed | Codex | Sol 6.2 | high | Request changes, then approve |
+  | Orchestrated | Claude | Opus 5.5 | high | Verified every finding |
+
+  Tier: Standard.
+  ```
+
+  Confirm each running model (ask the agent, or check its launch command)
+  before crediting it. Give a missing reviewer its own row, with the reason as
+  its result.
 - At the end, reconcile todos (say which work is implemented, which deployed
   and which verified), and close only the processes and cancel only the timers
   you created, by the IDs in your scratchpad. Other sessions may share the

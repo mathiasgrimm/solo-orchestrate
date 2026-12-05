@@ -3,6 +3,11 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- PR bodies credit the agents in a table (role, agent, model, effort, result)
+  instead of a sentence, with the tier below it.
+
 ## 0.3.8 - 2026-11-26
 
 - README intro: a Solo disclaimer note and the pipeline as five steps, naming
