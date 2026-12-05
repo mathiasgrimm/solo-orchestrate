@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
-## Unreleased
+## 0.4.1 - 2026-12-05
 
 - Each revised plan gets a new numbered file, like questions, so a second
   `PLAN READY` is not mistaken for a duplicate.
