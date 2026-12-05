@@ -7,9 +7,13 @@ version, not `main`: `main` holds unreleased work.
 
 - Sub-orchestrators never talk to the user: questions, agent failures, plans
   and away-mode notes go to the parent orchestrator, like a worker's. The
-  worker brief has a variant for them that allows starting the agreed roles.
-- The top orchestrator suggests setting other agents' Solo notification level
-  to Important, so ordinary turns between agents stop marking them unread.
+  worker brief has a variant for them that names the parent and allows
+  starting the agreed roles. Grants the parent relays count as the user's.
+- A parent watches a sub-orchestrator with a repeating timer and its marker
+  lines, since an idle timer does not work on an agent that is mostly idle.
+- The top orchestrator suggests setting the agents it spawns to Solo's
+  Important notification level, so ordinary turns between agents stop marking
+  them unread.
 
 ## 0.3.8 - 2026-11-26
 
