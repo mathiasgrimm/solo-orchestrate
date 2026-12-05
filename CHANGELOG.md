@@ -3,6 +3,17 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- Each revised plan gets a new numbered file, like questions, so a second
+  `PLAN READY` is not mistaken for a duplicate.
+- Text that may be a paused draft but reads as a revocation or a stop pauses
+  the action it names until the user answers, in the orchestrator and in
+  every child that holds that grant.
+- A revocation now reaches every child holding the grant, including a worker
+  allowed to push or open a PR, not only sub-orchestrators, and each
+  sub-orchestrator passes it down to its own children.
+
 ## 0.4.0 - 2026-12-05
 
 - Sub-orchestrators ping their parent with one `send_input` line at each
