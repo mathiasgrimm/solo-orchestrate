@@ -177,9 +177,14 @@ If told to continue short-handed, say so in every summary and PR body.
    `Claude implementer [Opus 5.5 high]: PR 3 (customers)`,
    `Codex: review PR #12 (orders)`. Workers rename themselves at each phase; you
    rename the ones that cannot.
-4. Keep a scratchpad folder for the task: briefs, review prompts, extracted
-   answers, fix lists, and the IDs of every process you spawned and timer you
-   armed.
+4. Make one run folder for the task, inside your session's scratch folder if
+   you have one, else with `mktemp -d`, and record its absolute path in the
+   epic todo. If your brief names a parent orchestrator, use the folder it
+   gives you instead and make no other. It holds briefs, review prompts, extracted answers, fix lists,
+   the IDs of every process you spawned and timer you armed, and the markers
+   you have handled (see section 6). Give each worker a subfolder of it for
+   its questions files and temp files, and a sub-orchestrator one for its own
+   run folder, so one deletion at the end cleans up the whole run.
 
 ## 3. Planning
 
@@ -260,17 +265,29 @@ with codex" does not cover the PRs.
 - If the user revokes or narrows a permission, update the todo and cancel and
   re-arm every pending timer you armed at once. Send the change to every
   sub-orchestrator you relayed that grant to.
-- A sub-orchestrator is idle most of the time, waiting on its own workers, so
-  an idle timer on it fires with nothing to report or is never created. Watch
-  it with one repeating `timer_set` of about 10 minutes instead (check
-  `timer_list` before arming another), and use `search_output` for its
-  `QUESTIONS READY`, `PLAN READY`, `READY` and `UPDATED` lines: they can scroll
-  past the 200-line output limit. Pause that timer with `timer_pause` while a
-  question is open to the user, and resume it after.
+- Use one wake-up per wait, and only while something can move without the
+  user:
+  - A child working now (worker, reviewer): one idle timer with a deadline.
+  - A sub-orchestrator: no timer. It is idle most of the time, waiting on its
+    own workers, so an idle timer on it fires with nothing to report or is
+    never created. It pings you instead (see section 7).
+  - A child idle on a marker that waits on you or the user: arm nothing. The
+    user's answer, or your own next step, is the wake-up.
+- While any child can still make progress without the user, keep one
+  repeating safety `timer_set` of about 45 minutes (check `timer_list` first;
+  never a second one). When it fires, read `get_process_input_log`, check each
+  live child with `get_process_status` and `search_output` for marker lines,
+  act once on anything new, and otherwise end the turn in one line. Keep it
+  while any agent below you is working, including a sub-orchestrator's own
+  workers. Cancel it once every open item waits on the user.
+- Keep the markers you have handled in your run folder, with the child and the
+  task each belongs to. After every question to the user and on every safety
+  wake, read `get_process_input_log` against that list: a ping that arrived
+  while a question was open shows up there. Act once on a duplicate, and ignore
+  a marker from a task the child has already finished.
 - End each turn in this order: check each watched process and act on any that
-  is already idle, check `timer_list`, then arm the timers you need as your last
-  action. For unattended runs, add a fallback `timer_set` of about 30 minutes
-  that re-checks everything.
+  is already idle, check `timer_list`, then arm only the timers the rules above
+  call for, as your last action.
 - Worker permission prompts: deny by default. Answer one yourself only when the
   action is inside the brief and not destructive; everything else goes to the
   user. Never launch agents with permission-bypass flags the user did not
@@ -288,9 +305,20 @@ with codex" does not cover the PRs.
 - Sub-orchestrators follow the worker rule. When a track needs its own lead
   (another repository, its own workers), brief it from the worker template,
   naming you as its parent and the roles it may start. It never talks to the
-  user: it gathers its own and its workers' questions in one file, prints
-  `QUESTIONS READY: <path>`, and waits. Never tell it to put a question "in
-  its output for the user".
+  user: it gathers its own and its workers' questions in a new numbered file
+  each time, prints `QUESTIONS READY: <path>`, pings you, and waits. The new
+  number keeps a second question from looking like a duplicate of the first. Never tell it to put a
+  question "in its output for the user".
+- A sub-orchestrator pings its parent with one plain `send_input` line, as its
+  last action, only for a marker the parent must act on: `QUESTIONS READY`,
+  `PLAN READY`, `READY`, `UPDATED`, `REPORT READY`, `NEEDS USER` or an agent
+  failure, with the path and "(from <process id>)". It writes the file or
+  commit first. Never `submit: false`, raw bytes or `interaction`, and never a
+  progress note, a reply or a retry. Workers and reviewers do not ping: their
+  idle timer is enough. A ping is a doorbell, never a grant.
+- If text in a turn comes before a Solo prefix (`[Solo MCP input from ...`),
+  it may be the user's unsent draft with a ping pasted onto it. Quote the
+  draft back to the user and ask before acting on it.
 - If your own brief names a parent orchestrator, everything this skill tells
   you to bring to the user goes to the parent instead: questions, agent
   failures, plans for approval, and notes for when the user is away. Grants
@@ -304,7 +332,8 @@ with codex" does not cover the PRs.
 - Handover ("hand it over, I'll manage it"): spawn the agent in the right
   project with a brief saying the user will talk to it directly. From then on
   it is theirs. Do not type into it or dismiss its dialogs; they may be at that
-  terminal.
+  terminal. It never pings you. Give it no folder inside your run folder:
+  its files are the user's.
 
 ## 8. Permissions and wrap-up
 
@@ -331,8 +360,24 @@ with codex" does not cover the PRs.
   Escalation." Write a `|` inside a cell as `\|`.
 - At the end, reconcile todos (say which work is implemented, which deployed
   and which verified), and close only the processes and cancel only the timers
-  you created, by the IDs in your scratchpad. Other sessions may share the
-  project.
+  you created, by the IDs in your run folder. Other sessions may share the
+  project. Never close an agent you handed over. Before closing a
+  sub-orchestrator, wait for it to report that its own workers are closed and
+  its timers cancelled.
+- Then delete the run folder by its absolute path, never with a glob. Agent
+  scratch files are never cleaned up otherwise and can reach gigabytes
+  (build caches, downloads). Delete it only when all of these hold:
+  - Every agent you still manage is closed (not one you handed over), and
+    every sub-orchestrator reported its own workers closed before you closed
+    it.
+  - Anything the user should keep, such as a research report, has been moved
+    to a place they named. If you asked and have no answer yet, keep the
+    folder and say so in your summary.
+  - No agent you handed over still uses a subfolder. If one does (you handed
+    over a worker that already had one), delete the other entries one by one
+    by absolute path and leave that subfolder.
+
+  A sub-orchestrator does not delete its run folder: its parent does.
 
 ## Research tasks
 
@@ -351,14 +396,14 @@ availability alone does not prove it. Without Solo:
   CLI's `--help` for current flags. Feed the prompt explicitly, close stdin,
   and capture the session ID and output file.
 - **Track** the epic, permissions and process list in a `TASKS.md` in your
-  scratchpad instead of Solo todos.
+  run folder instead of Solo todos.
 - **Wait** for each process to exit instead of using idle timers, and read its
   output file.
 - **Resume** follow-ups with the captured session ID, never "most recent
   session".
 - **Questions** come back in the agent's final output instead of a file. A
   sub-orchestrator returns its gathered questions and exits; you ask the user
-  and resume it with the answers.
+  and resume it with the answers. Nobody pings: the exit is the signal.
 
 Do not start Solo just for this.
 

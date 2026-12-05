@@ -3,6 +3,24 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- Sub-orchestrators ping their parent with one `send_input` line at each
+  marker, instead of the parent checking on them every 10 minutes. Workers
+  and reviewers still do not ping.
+- No timer while a child waits on the user: the user's answer is the wake-up.
+  One repeating safety timer of about 45 minutes runs only while work can move
+  without the user, replacing the 30-minute fallback.
+- The parent reads its Solo input log against a list of handled markers, so a
+  lost or duplicate ping only delays work.
+- New marker `NEEDS USER <id>: <path>` for a step only the user can take.
+- Pitfalls updated from measurements: a message mid-turn or during a question
+  dialog waits and is not lost; a message is appended to a paused draft.
+- Each run keeps its files in one run folder, with a subfolder per worker for
+  questions, temp files and build caches, and the orchestrator deletes it at
+  wrap-up. Scratch files were never cleaned up before and could reach
+  gigabytes.
+
 ## 0.3.9 - 2026-12-05
 
 - Sub-orchestrators never talk to the user: questions, agent failures, plans
