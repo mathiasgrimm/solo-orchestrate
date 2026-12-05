@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
-## Unreleased
+## 0.4.0 - 2026-12-05
 
 - Sub-orchestrators ping their parent with one `send_input` line at each
   marker, instead of the parent checking on them every 10 minutes. Workers
