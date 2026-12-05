@@ -179,7 +179,8 @@ If told to continue short-handed, say so in every summary and PR body.
    rename the ones that cannot.
 4. Make one run folder for the task, inside your session's scratch folder if
    you have one, else with `mktemp -d`, and record its absolute path in the
-   epic todo. It holds briefs, review prompts, extracted answers, fix lists,
+   epic todo. If your brief names a parent orchestrator, use the folder it
+   gives you instead and make no other. It holds briefs, review prompts, extracted answers, fix lists,
    the IDs of every process you spawned and timer you armed, and the markers
    you have handled (see section 6). Give each worker a subfolder of it for
    its questions files and temp files, and a sub-orchestrator one for its own
@@ -331,7 +332,8 @@ with codex" does not cover the PRs.
 - Handover ("hand it over, I'll manage it"): spawn the agent in the right
   project with a brief saying the user will talk to it directly. From then on
   it is theirs. Do not type into it or dismiss its dialogs; they may be at that
-  terminal. It never pings you.
+  terminal. It never pings you. Give it no folder inside your run folder:
+  its files are the user's.
 
 ## 8. Permissions and wrap-up
 
@@ -362,10 +364,17 @@ with codex" does not cover the PRs.
   project.
 - Then delete the run folder by its absolute path, never with a glob. Agent
   scratch files are never cleaned up otherwise and can reach gigabytes
-  (build caches, downloads). Before deleting, move anything the user should
-  keep, such as a research report, to a place they name, or ask. Leave the
-  folder of an agent you handed over: it is the user's. A sub-orchestrator
-  leaves its run folder for its parent to delete.
+  (build caches, downloads). Delete it only when all of these hold:
+  - Every agent you started is closed, and every sub-orchestrator has
+    reported that its own workers are closed and its timers cancelled.
+  - Anything the user should keep, such as a research report, has been moved
+    to a place they named. If you asked and have no answer yet, keep the
+    folder and say so in your summary.
+  - No agent you handed over still uses a subfolder. If one does (you handed
+    over a worker that already had one), delete the other entries one by one
+    by absolute path and leave that subfolder.
+
+  A sub-orchestrator does not delete its run folder: its parent does.
 
 ## Research tasks
 
