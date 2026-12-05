@@ -8,7 +8,9 @@ You are a worker spawned by Solo process <orchestrator id> (project <project id>
 running as <model> at <effort> effort (<tier> tier: <one-line reason>).
 Your Solo todo is <todo id> (parent <epic id>). Keep it current: status, body,
 and comments with evidence. Rename your own Solo process at each phase.
-Report progress in your own output. Never send messages to process <orchestrator id>.
+Report progress in your own output. <Never send messages to process <orchestrator id>. |
+Sub-orchestrator: after printing a done marker or `QUESTIONS READY`, ping process
+<orchestrator id> with that one line, as section 7 of the skill describes.>
 
 ## Goal
 <what to build or find out, and why>
@@ -52,5 +54,7 @@ Work on `<branch>`, based on `<base branch>` at `<sha>`.
 - `READY PR #<n> <sha>` when you pushed and opened the PR (only if allowed above).
 - `UPDATED <sha>` after applying review fixes.
 - `REPORT READY: <path>` for research tasks.
+- `NEEDS USER <id>: <path>` when only the user can take the next step (a
+  click, a sign-in); write the steps to <path>.
 The orchestrator replies with `PROCEED <next step>` or a fix file.
 ```
