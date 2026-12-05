@@ -13,6 +13,8 @@ version, not `main`: `main` holds unreleased work.
 - A parent watches a sub-orchestrator with one repeating timer and its marker
   lines, since an idle timer does not work on an agent that is mostly idle. The
   timer pauses while a question is open to the user.
+- PR bodies credit the agents in a table (role, agent, model, effort, result)
+  instead of a sentence, with the tier below it.
 
 ## 0.3.8 - 2026-11-26
 
