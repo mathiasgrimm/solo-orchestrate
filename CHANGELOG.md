@@ -5,9 +5,11 @@ version, not `main`: `main` holds unreleased work.
 
 ## Unreleased
 
-- Sub-orchestrators never talk to the user: their questions and their workers'
-  go up to the parent orchestrator, like a worker's. The orchestrator suggests
-  lowering other agents' Solo notification level so only it marks unread.
+- Sub-orchestrators never talk to the user: questions, agent failures, plans
+  and away-mode notes go to the parent orchestrator, like a worker's. The
+  worker brief has a variant for them that allows starting the agreed roles.
+- The top orchestrator suggests setting other agents' Solo notification level
+  to Important, so ordinary turns between agents stop marking them unread.
 
 ## 0.3.6 - 2026-11-26
 

@@ -275,14 +275,17 @@ with codex" does not cover the PRs.
   reviewers put them in their answer. You ask, then send the answers back as a
   file plus a one-line pointer.
 - Sub-orchestrators follow the worker rule. When a track needs its own lead
-  (another repository, its own workers), its brief names you as its parent and
-  says it never talks to the user: it gathers its own and its workers'
-  questions in one file, prints `QUESTIONS READY: <path>`, and waits. Never
-  tell it to put a question "in its output for the user". If your own brief
-  names a parent orchestrator, this applies to you.
-- Only this session should need the user's eyes. Suggest they set every other
-  agent's Solo notification level to Important, so a finished turn between
-  agents does not mark it unread.
+  (another repository, its own workers), brief it from the worker template,
+  naming you as its parent and the roles it may start. It never talks to the
+  user: it gathers its own and its workers' questions in one file, prints
+  `QUESTIONS READY: <path>`, and waits. Never tell it to put a question "in
+  its output for the user".
+- If your own brief names a parent orchestrator, everything this skill tells
+  you to bring to the user goes to the parent instead: questions, agent
+  failures, plans for approval, and notes for when the user is away.
+- Only the top orchestrator should need the user's eyes. Suggest they set
+  every other agent's Solo notification level to Important, so an ordinary
+  turn finished between agents does not mark it unread. Crashes still do.
 - Relay each consult as it lands: verdict, verified findings, your view.
 - When the user is away: continue within the permissions in the todo, put open
   questions in PR bodies, list follow-ups in the PR body or summary (file them
@@ -329,7 +332,9 @@ availability alone does not prove it. Without Solo:
   output file.
 - **Resume** follow-ups with the captured session ID, never "most recent
   session".
-- **Questions** come back in the agent's final output instead of a file.
+- **Questions** come back in the agent's final output instead of a file. A
+  sub-orchestrator returns its gathered questions and exits; you ask the user
+  and resume it with the answers.
 
 Do not start Solo just for this.
 
