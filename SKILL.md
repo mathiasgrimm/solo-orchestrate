@@ -169,7 +169,8 @@ If told to continue short-handed, say so in every summary and PR body.
    own instructions.
 2. Create the Solo todo before spawning anything: an epic for a multi-PR series,
    and a child todo per worker. Record the user's permissions in the epic todo,
-   verbatim and dated; that is the only place they live. Update status and body
+   verbatim and dated; that is the only place they live, apart from a
+   sub-orchestrator's relayed copy (see section 7). Update status and body
    at each milestone (plan approved, PR opened, reviewed, merged, deployed,
    verified), with links and evidence.
 3. Name each process for what it is doing, with its tier:
@@ -257,12 +258,15 @@ with codex" does not cover the PRs.
   merges"). For permissions, point to the epic todo; never copy a grant into a
   timer body.
 - If the user revokes or narrows a permission, update the todo and cancel and
-  re-arm every pending timer you armed at once.
+  re-arm every pending timer you armed at once. Send the change to every
+  sub-orchestrator you relayed that grant to.
 - A sub-orchestrator is idle most of the time, waiting on its own workers, so
   an idle timer on it fires with nothing to report or is never created. Watch
-  it with a repeating `timer_set` of about 10 minutes instead, and use
-  `search_output` for its `QUESTIONS READY`, `PLAN READY` and `READY` lines:
-  they can scroll past the 200-line output limit.
+  it with one repeating `timer_set` of about 10 minutes instead (check
+  `timer_list` before arming another), and use `search_output` for its
+  `QUESTIONS READY`, `PLAN READY`, `READY` and `UPDATED` lines: they can scroll
+  past the 200-line output limit. Pause that timer with `timer_pause` while a
+  question is open to the user, and resume it after.
 - End each turn in this order: check each watched process and act on any that
   is already idle, check `timer_list`, then arm the timers you need as your last
   action. For unattended runs, add a fallback `timer_set` of about 30 minutes
@@ -293,11 +297,6 @@ with codex" does not cover the PRs.
   come the same way: the ones your parent writes into your brief or answer
   files count as the user's. Record them in your todo as relayed, and never
   widen them.
-- If you are the top orchestrator, suggest once, in the plan, that the user set
-  each agent you spawn to Solo's Important notification level (not agents
-  handed over to them). Ordinary turns between agents then stop marking them
-  unread. Crashes still do, but a worker stuck on a prompt no longer does, so
-  watch for those yourself.
 - Relay each consult as it lands: verdict, verified findings, your view.
 - When the user is away: continue within the permissions in the todo, put open
   questions in PR bodies, list follow-ups in the PR body or summary (file them
