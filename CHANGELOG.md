@@ -16,6 +16,10 @@ version, not `main`: `main` holds unreleased work.
 - New marker `NEEDS USER <id>: <path>` for a step only the user can take.
 - Pitfalls updated from measurements: a message mid-turn or during a question
   dialog waits and is not lost; a message is appended to a paused draft.
+- Each run keeps its files in one run folder, with a subfolder per worker for
+  questions, temp files and build caches, and the orchestrator deletes it at
+  wrap-up. Scratch files were never cleaned up before and could reach
+  gigabytes.
 
 ## 0.3.9 - 2026-12-05
 

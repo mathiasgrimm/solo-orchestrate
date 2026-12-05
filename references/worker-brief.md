@@ -34,7 +34,7 @@ Work on `<branch>`, based on `<base branch>` at `<sha>`.
 
 ## Hard rules
 - Do not ask the user anything. Write questions to a new numbered file each
-  time (<dir>/QUESTIONS-1.md, then QUESTIONS-2.md), print
+  time (<worker folder>/QUESTIONS-1.md, then QUESTIONS-2.md), print
   `QUESTIONS READY: <path>`, and wait. For a plan, write it and print
   `PLAN READY: <path>`, then wait.
 - <Do not spawn agents or subagents, and do not run review workflows. |
@@ -45,8 +45,10 @@ Work on `<branch>`, based on `<base branch>` at `<sha>`.
 - <Do not push, open PRs or merge. | You may push and open the PR; never merge.>
 - Stage explicit paths only. Never `git add -A`, `git reset --hard`,
   `git checkout .`, `git clean` or `git stash`: other agents share this tree.
-- No `rm` with globs or variables. Make temp dirs with `mktemp -d` outside the
-  repository and delete by explicit absolute path. Chain dependent commands
+- No `rm` with globs or variables. Put every temp file and temp dir, build
+  caches included, in <worker folder>, not your own scratch folder or the
+  repository; the orchestrator deletes it when the run ends. Delete anything
+  else by explicit absolute path. Chain dependent commands
   with `&&`.
 - Read-only on anything production: <databases, buckets, servers>. Never print
   secrets.

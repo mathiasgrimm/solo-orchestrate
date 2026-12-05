@@ -177,9 +177,13 @@ If told to continue short-handed, say so in every summary and PR body.
    `Claude implementer [Opus 5.5 high]: PR 3 (customers)`,
    `Codex: review PR #12 (orders)`. Workers rename themselves at each phase; you
    rename the ones that cannot.
-4. Keep a scratchpad folder for the task: briefs, review prompts, extracted
-   answers, fix lists, the IDs of every process you spawned and timer you
-   armed, and the markers you have handled (see section 6).
+4. Make one run folder for the task, inside your session's scratch folder if
+   you have one, else with `mktemp -d`, and record its absolute path in the
+   epic todo. It holds briefs, review prompts, extracted answers, fix lists,
+   the IDs of every process you spawned and timer you armed, and the markers
+   you have handled (see section 6). Give each worker a subfolder of it for
+   its questions files and temp files, and a sub-orchestrator one for its own
+   run folder, so one deletion at the end cleans up the whole run.
 
 ## 3. Planning
 
@@ -275,7 +279,7 @@ with codex" does not cover the PRs.
   act once on anything new, and otherwise end the turn in one line. Keep it
   while any agent below you is working, including a sub-orchestrator's own
   workers. Cancel it once every open item waits on the user.
-- Keep the markers you have handled in your scratchpad, with the child and the
+- Keep the markers you have handled in your run folder, with the child and the
   task each belongs to. After every question to the user and on every safety
   wake, read `get_process_input_log` against that list: a ping that arrived
   while a question was open shows up there. Act once on a duplicate, and ignore
@@ -354,8 +358,14 @@ with codex" does not cover the PRs.
   Escalation." Write a `|` inside a cell as `\|`.
 - At the end, reconcile todos (say which work is implemented, which deployed
   and which verified), and close only the processes and cancel only the timers
-  you created, by the IDs in your scratchpad. Other sessions may share the
+  you created, by the IDs in your run folder. Other sessions may share the
   project.
+- Then delete the run folder by its absolute path, never with a glob. Agent
+  scratch files are never cleaned up otherwise and can reach gigabytes
+  (build caches, downloads). Before deleting, move anything the user should
+  keep, such as a research report, to a place they name, or ask. Leave the
+  folder of an agent you handed over: it is the user's. A sub-orchestrator
+  leaves its run folder for its parent to delete.
 
 ## Research tasks
 
@@ -374,7 +384,7 @@ availability alone does not prove it. Without Solo:
   CLI's `--help` for current flags. Feed the prompt explicitly, close stdin,
   and capture the session ID and output file.
 - **Track** the epic, permissions and process list in a `TASKS.md` in your
-  scratchpad instead of Solo todos.
+  run folder instead of Solo todos.
 - **Wait** for each process to exit instead of using idle timers, and read its
   output file.
 - **Resume** follow-ups with the captured session ID, never "most recent
