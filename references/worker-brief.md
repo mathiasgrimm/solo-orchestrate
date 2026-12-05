@@ -9,8 +9,10 @@ running as <model> at <effort> effort (<tier> tier: <one-line reason>).
 Your Solo todo is <todo id> (parent <epic id>). Keep it current: status, body,
 and comments with evidence. Rename your own Solo process at each phase.
 Report progress in your own output. <Never send messages to process <orchestrator id>. |
-Sub-orchestrator: after printing a done marker or `QUESTIONS READY`, ping process
-<orchestrator id> with that one line, as section 7 of the skill describes.>
+Sub-orchestrator: after printing any marker in this brief (`QUESTIONS READY`,
+`PLAN READY`, `NEEDS USER`, a done marker) or an agent failure, ping process
+<orchestrator id> with that one line, then wait, as section 7 of the skill
+describes.>
 
 ## Goal
 <what to build or find out, and why>
@@ -31,7 +33,8 @@ Work on `<branch>`, based on `<base branch>` at `<sha>`.
 - <tests, static analysis, build commands that must pass>
 
 ## Hard rules
-- Do not ask the user anything. Write questions to <dir>/QUESTIONS.md, print
+- Do not ask the user anything. Write questions to a new numbered file each
+  time (<dir>/QUESTIONS-1.md, then QUESTIONS-2.md), print
   `QUESTIONS READY: <path>`, and wait. For a plan, write it and print
   `PLAN READY: <path>`, then wait.
 - <Do not spawn agents or subagents, and do not run review workflows. |

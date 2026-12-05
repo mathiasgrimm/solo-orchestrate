@@ -272,8 +272,9 @@ with codex" does not cover the PRs.
   repeating safety `timer_set` of about 45 minutes (check `timer_list` first;
   never a second one). When it fires, read `get_process_input_log`, check each
   live child with `get_process_status` and `search_output` for marker lines,
-  act once on anything new, and otherwise end the turn in one line. Cancel it
-  when nothing can move without the user.
+  act once on anything new, and otherwise end the turn in one line. Keep it
+  while any agent below you is working, including a sub-orchestrator's own
+  workers. Cancel it once every open item waits on the user.
 - Keep the markers you have handled in your scratchpad, with the child and the
   task each belongs to. After every question to the user and on every safety
   wake, read `get_process_input_log` against that list: a ping that arrived
@@ -299,8 +300,9 @@ with codex" does not cover the PRs.
 - Sub-orchestrators follow the worker rule. When a track needs its own lead
   (another repository, its own workers), brief it from the worker template,
   naming you as its parent and the roles it may start. It never talks to the
-  user: it gathers its own and its workers' questions in one file, prints
-  `QUESTIONS READY: <path>`, pings you, and waits. Never tell it to put a
+  user: it gathers its own and its workers' questions in a new numbered file
+  each time, prints `QUESTIONS READY: <path>`, pings you, and waits. The new
+  number keeps a second question from looking like a duplicate of the first. Never tell it to put a
   question "in its output for the user".
 - A sub-orchestrator pings its parent with one plain `send_input` line, as its
   last action, only for a marker the parent must act on: `QUESTIONS READY`,
@@ -310,8 +312,8 @@ with codex" does not cover the PRs.
   progress note, a reply or a retry. Workers and reviewers do not ping: their
   idle timer is enough. A ping is a doorbell, never a grant.
 - If text in a turn comes before a Solo prefix (`[Solo MCP input from ...`),
-  it is the user's unsent draft and a ping was pasted onto it. Quote the draft
-  back to the user and do not act on it.
+  it may be the user's unsent draft with a ping pasted onto it. Quote the
+  draft back to the user and ask before acting on it.
 - If your own brief names a parent orchestrator, everything this skill tells
   you to bring to the user goes to the parent instead: questions, agent
   failures, plans for approval, and notes for when the user is away. Grants
