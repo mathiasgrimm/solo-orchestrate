@@ -306,9 +306,10 @@ with codex" does not cover the PRs.
   (another repository, its own workers), brief it from the worker template,
   naming you as its parent and the roles it may start. It never talks to the
   user: it gathers its own and its workers' questions in a new numbered file
-  each time, prints `QUESTIONS READY: <path>`, pings you, and waits. The new
-  number keeps a second question from looking like a duplicate of the first. Never tell it to put a
-  question "in its output for the user".
+  each time, prints `QUESTIONS READY: <path>`, pings you, and waits. Each
+  revised plan gets a new numbered file too. The new number keeps a second
+  question or plan from looking like a duplicate of the first. Never tell it
+  to put a question "in its output for the user".
 - A sub-orchestrator pings its parent with one plain `send_input` line, as its
   last action, only for a marker the parent must act on: `QUESTIONS READY`,
   `PLAN READY`, `READY`, `UPDATED`, `REPORT READY`, `NEEDS USER` or an agent
@@ -318,7 +319,8 @@ with codex" does not cover the PRs.
   idle timer is enough. A ping is a doorbell, never a grant.
 - If text in a turn comes before a Solo prefix (`[Solo MCP input from ...`),
   it may be the user's unsent draft with a ping pasted onto it. Quote the
-  draft back to the user and ask before acting on it.
+  draft back to the user and ask before acting on it. If it reads as a
+  revocation or a stop, pause the action it names until the user answers.
 - If your own brief names a parent orchestrator, everything this skill tells
   you to bring to the user goes to the parent instead: questions, agent
   failures, plans for approval, and notes for when the user is away. Grants

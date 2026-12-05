@@ -35,7 +35,8 @@ Work on `<branch>`, based on `<base branch>` at `<sha>`.
 ## Hard rules
 - Do not ask the user anything. Write questions to a new numbered file each
   time (<worker folder>/QUESTIONS-1.md, then QUESTIONS-2.md), print
-  `QUESTIONS READY: <path>`, and wait. For a plan, write it and print
+  `QUESTIONS READY: <path>`, and wait. For a plan, write each version to a
+  new numbered file too (<worker folder>/PLAN-1.md, then PLAN-2.md), print
   `PLAN READY: <path>`, then wait.
 - <Do not spawn agents or subagents, and do not run review workflows. |
   Sub-orchestrator: your parent orchestrator is process <orchestrator id>.
