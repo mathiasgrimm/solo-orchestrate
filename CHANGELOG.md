@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
-## Unreleased
+## 0.4.2 - 2026-12-14
 
 - Codex Astra 6.3 high replaces Astra 6.2 high as the reviewer for Demanding
   and Escalation work. In a comparison on four PRs with known blockers it
