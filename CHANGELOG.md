@@ -3,6 +3,19 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- Codex Astra 6.3 high replaces Astra 6.2 high as the reviewer for Demanding
+  and Escalation work. In a comparison on four PRs with known blockers it
+  found all of them, at about a quarter of the allowance Astra 6.2 high used
+  per review.
+- Standard work is implemented by Opus 5.5 at medium effort, no longer high.
+  On one well-specified task, two builds per effort, medium reached the same
+  approved result in the same time for about a quarter less usage, with one
+  more finding to fix in the first round. Demanding work and the orchestrator
+  stay at high.
+- Diagrams updated to match.
+
 ## 0.4.1 - 2026-12-05
 
 - Each revised plan gets a new numbered file, like questions, so a second
