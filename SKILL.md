@@ -52,6 +52,8 @@ talks to its parent instead (see section 7).
   Defaults).
 - Check each model is available on your plan before its first launch. Never
   buy usage credits or accept a paid upgrade on the user's behalf.
+- If your organization uses zero data retention, check that it may use Opus 5.6
+  and Fable 5.2: both normally need 30-day retention.
 - `gh` signed in, if PRs are involved.
 
 ## 1. Defaults
