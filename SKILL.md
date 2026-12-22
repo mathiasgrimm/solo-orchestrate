@@ -39,7 +39,7 @@ talks to its parent instead (see section 7).
 
 ## Prerequisites
 
-- The orchestrator is Claude Code, ideally Opus 5.5 at high effort: its job is
+- The orchestrator is Claude Code, ideally Opus 5.6 at high effort: its job is
   judgment (planning, verifying every review claim), its sessions are long, and
   most of its turns are mechanical. Sonnet is too weak for the verification;
   Fable costs about twice as much per token on a long context; xhigh slows every
@@ -52,6 +52,8 @@ talks to its parent instead (see section 7).
   Defaults).
 - Check each model is available on your plan before its first launch. Never
   buy usage credits or accept a paid upgrade on the user's behalf.
+- If your organization uses zero data retention, check that it may use Opus 5.6
+  and Fable 5.2: both normally need 30-day retention.
 - `gh` signed in, if PRs are involved.
 
 ## 1. Defaults
@@ -67,25 +69,26 @@ of every PR, so the user can overrule it before work starts.
 
 | Tier | Plan review | Implementer | PR review |
 | --- | --- | --- | --- |
-| Light | none: your plan goes straight to the user | Sonnet 5.5, medium | Codex Sol 6.2, high, when the diff changes code; none for chores |
-| Standard | Codex Sol 6.2, high | Opus 5.5, medium | Codex Sol 6.2, high |
-| Demanding | Codex Astra 6.3, high + Fable 5.2, high | Opus 5.5, high | Codex Astra 6.3, high + Fable 5.2, high |
+| Light | none: your plan goes straight to the user | Sonnet 5.6, medium | Codex Astra 6.3, high, when the diff changes code; none for chores |
+| Standard | Codex Astra 6.3, high | Opus 5.6, medium | Codex Astra 6.3, high |
+| Demanding | Codex Astra 6.3, high + Fable 5.2, high | Opus 5.6, high | Codex Astra 6.3, high + Fable 5.2, high |
 | Escalation (Demanding PR failed twice) | n/a | Fable 5.2, high | Codex Astra 6.3, high |
 
 - **Fable reviews rather than implements by default.** A review is a handful of
   turns and an implementation is hundreds, so Fable buys the most where a flaw
   is cheapest to catch: the plan and the PR. It implements only on escalation.
+  Astra then reviews alone: a second Fable would share the author's blind spots.
 - **Standard work is built at medium effort, Demanding at high.** Measured on
-  one well-specified task, two builds per effort: medium reached the same
-  approved result in the same time for about a quarter less usage, with one
-  more finding to fix in the first round. That extra finding was caught by the
-  PR review and your own checks, so do not skip either.
+  Opus 5.5, on one well-specified task, two builds per effort: medium reached
+  the same approved result in the same time for about a quarter less usage,
+  with one more finding to fix in the first round. That extra finding was
+  caught by the PR review and your own checks, so do not skip either. Not
+  measured again on Opus 5.6, whose effort levels are calibrated differently.
 - **Every reviewer runs at high effort**, whatever its configured default, on
-  the model its tier row names. Sol is Codex's everyday model; Astra is its
-  most capable and costs more per review, so it goes where a missed flaw is
-  expensive, like Fable.
-- **Reuse a reviewer process only on the same model.** A series that mixes
-  Standard and Demanding PRs keeps one Sol and one Astra reviewer.
+  the model its tier row names. Codex reviews every tier on Astra, its most
+  capable model; Fable joins only where a missed flaw is expensive.
+- **Reuse a reviewer process only on the same model.** One Astra reviewer
+  can serve a series that mixes tiers.
 - **No Codex installed:** use Fable 5.2 high for reviews of Opus work, and tell
   the user it is a weaker second opinion than another model family.
 - **Only Claude implements.** Codex and any other non-Claude agent review
@@ -98,14 +101,13 @@ of every PR, so the user can overrule it before work starts.
 
 | Model | Claude Code `extra_args` |
 | --- | --- |
-| Sonnet 5.5, medium | `["--model", "claude-sonnet-5-5", "--effort", "medium"]` |
-| Opus 5.5, medium | `["--model", "claude-opus-5-5", "--effort", "medium"]` |
-| Opus 5.5, high | `["--model", "claude-opus-5-5", "--effort", "high"]` |
+| Sonnet 5.6, medium | `["--model", "claude-sonnet-5-6", "--effort", "medium"]` |
+| Opus 5.6, medium | `["--model", "claude-opus-5-6", "--effort", "medium"]` |
+| Opus 5.6, high | `["--model", "claude-opus-5-6", "--effort", "high"]` |
 | Fable 5.2, high | `["--model", "claude-fable-5-2", "--effort", "high"]` |
 
 | Model | Codex `extra_args` |
 | --- | --- |
-| Sol 6.2, high | `["-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=high"]` |
 | Astra 6.3, high | `["-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=high"]` |
 
 | Runtime | Model | Effort |
@@ -180,7 +182,7 @@ If told to continue short-handed, say so in every summary and PR body.
    at each milestone (plan approved, PR opened, reviewed, merged, deployed,
    verified), with links and evidence.
 3. Name each process for what it is doing, with its tier:
-   `Claude implementer [Opus 5.5 medium]: PR 3 (customers)`,
+   `Claude implementer [Opus 5.6 medium]: PR 3 (customers)`,
    `Codex: review PR #12 (orders)`. Workers rename themselves at each phase; you
    rename the ones that cannot.
 4. Make one run folder for the task, inside your session's scratch folder if
@@ -360,9 +362,9 @@ with codex" does not cover the PRs.
   ```markdown
   | Role | Agent | Model | Effort | Result |
   | --- | --- | --- | --- | --- |
-  | Implemented | Claude | Opus 5.5 | medium | 3 commits |
-  | Reviewed | Codex | Sol 6.2 | high | Request changes, then approve |
-  | Orchestrated | Claude | Opus 5.5 | high | Verified every finding |
+  | Implemented | Claude | Opus 5.6 | medium | 3 commits |
+  | Reviewed | Codex | Astra 6.3 | high | Request changes, then approve |
+  | Orchestrated | Claude | Opus 5.6 | high | Verified every finding |
 
   Tier: Standard.
   ```
