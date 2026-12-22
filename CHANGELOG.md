@@ -11,7 +11,9 @@ version, not `main`: `main` holds unreleased work.
   Opus 5.5 and has not been repeated on 5.6.
 - Opus 5.6 needs 30-day data retention on the Claude API, unless your
   organization is eligible to use it with zero data retention.
-- Diagrams updated to match.
+- Codex Astra 6.3 high replaces Sol 6.2 high for Light and Standard reviews, so
+  Codex reviews every tier on one model. Demanding work still adds Fable 5.2.
+- Diagrams updated to match, with a single Codex marker.
 
 ## 0.4.2 - 2026-12-14
 

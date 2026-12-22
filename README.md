@@ -10,12 +10,12 @@ A Claude Code skill that runs a coding task through other agents in
 [Solo](https://soloterm.com). `/solo-orchestrate <task>` does:
 
 1. **Plan:** your Claude session (Opus 5.6, high) plans the work.
-2. **Plan review:** Codex Sol 6.2 reviews it; on demanding work, Codex
-   Astra 6.3 and Fable 5.2. Chores skip this step.
+2. **Plan review:** Codex Astra 6.3 reviews it; on demanding work, Fable 5.2
+   does too. Chores skip this step.
 3. **Implement:** Claude workers picked per task: Sonnet 5.6 for chores,
    Opus 5.6 for most work, Fable 5.2 only if Opus fails twice.
-4. **PR review:** Codex Sol 6.2; on demanding work, Codex Astra 6.3 and
-   Fable 5.2. All reviewers run at high effort and never write code.
+4. **PR review:** Codex Astra 6.3; on demanding work, Fable 5.2 too. All
+   reviewers run at high effort and never write code.
 5. **Verify:** the orchestrator checks every finding itself. Push, PR and
    merge wait for your word.
 
@@ -64,13 +64,13 @@ Start the session you orchestrate from on Opus 5.6 high before calling
 
 | Tier | Plan review | Implementer | PR review |
 | --- | --- | --- | --- |
-| Light | none | Sonnet 5.6, medium | Codex Sol 6.2, high (code changes only) |
-| Standard | Codex Sol 6.2, high | Opus 5.6, medium | Codex Sol 6.2, high |
+| Light | none | Sonnet 5.6, medium | Codex Astra 6.3, high (code changes only) |
+| Standard | Codex Astra 6.3, high | Opus 5.6, medium | Codex Astra 6.3, high |
 | Demanding | Codex Astra 6.3 + Fable 5.2, high | Opus 5.6, high | Codex Astra 6.3 + Fable 5.2, high |
 | Escalation | n/a | Fable 5.2, high | Codex Astra 6.3, high |
 
-- Reviewers always run at high effort. Codex uses Sol 6.2, or Astra 6.3 (its
-  strongest model) on demanding work.
+- Reviewers always run at high effort. Codex uses Astra 6.3, its strongest
+  model, on every tier; demanding work adds Fable 5.2.
 - Opus builds standard work at medium effort and demanding work at high.
 - Fable implements only after Opus fails a demanding PR twice.
 

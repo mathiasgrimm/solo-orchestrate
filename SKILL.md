@@ -67,8 +67,8 @@ of every PR, so the user can overrule it before work starts.
 
 | Tier | Plan review | Implementer | PR review |
 | --- | --- | --- | --- |
-| Light | none: your plan goes straight to the user | Sonnet 5.6, medium | Codex Sol 6.2, high, when the diff changes code; none for chores |
-| Standard | Codex Sol 6.2, high | Opus 5.6, medium | Codex Sol 6.2, high |
+| Light | none: your plan goes straight to the user | Sonnet 5.6, medium | Codex Astra 6.3, high, when the diff changes code; none for chores |
+| Standard | Codex Astra 6.3, high | Opus 5.6, medium | Codex Astra 6.3, high |
 | Demanding | Codex Astra 6.3, high + Fable 5.2, high | Opus 5.6, high | Codex Astra 6.3, high + Fable 5.2, high |
 | Escalation (Demanding PR failed twice) | n/a | Fable 5.2, high | Codex Astra 6.3, high |
 
@@ -82,11 +82,10 @@ of every PR, so the user can overrule it before work starts.
   caught by the PR review and your own checks, so do not skip either. Not
   measured again on Opus 5.6, whose effort levels are calibrated differently.
 - **Every reviewer runs at high effort**, whatever its configured default, on
-  the model its tier row names. Sol is Codex's everyday model; Astra is its
-  most capable and costs more per review, so it goes where a missed flaw is
-  expensive, like Fable.
-- **Reuse a reviewer process only on the same model.** A series that mixes
-  Standard and Demanding PRs keeps one Sol and one Astra reviewer.
+  the model its tier row names. Codex reviews every tier on Astra, its most
+  capable model; Fable joins only where a missed flaw is expensive.
+- **Reuse a reviewer process only on the same model.** One Astra reviewer
+  can serve a series that mixes tiers.
 - **No Codex installed:** use Fable 5.2 high for reviews of Opus work, and tell
   the user it is a weaker second opinion than another model family.
 - **Only Claude implements.** Codex and any other non-Claude agent review
@@ -106,7 +105,6 @@ of every PR, so the user can overrule it before work starts.
 
 | Model | Codex `extra_args` |
 | --- | --- |
-| Sol 6.2, high | `["-m", "gpt-6.2-sol", "-c", "model_reasoning_effort=high"]` |
 | Astra 6.3, high | `["-m", "gpt-6.3-astra", "-c", "model_reasoning_effort=high"]` |
 
 | Runtime | Model | Effort |
@@ -362,7 +360,7 @@ with codex" does not cover the PRs.
   | Role | Agent | Model | Effort | Result |
   | --- | --- | --- | --- | --- |
   | Implemented | Claude | Opus 5.6 | medium | 3 commits |
-  | Reviewed | Codex | Sol 6.2 | high | Request changes, then approve |
+  | Reviewed | Codex | Astra 6.3 | high | Request changes, then approve |
   | Orchestrated | Claude | Opus 5.6 | high | Verified every finding |
 
   Tier: Standard.
