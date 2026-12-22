@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
-## 0.4.3 - 2026-12-22
+## 0.5.0 - 2026-12-22
 
 - Opus 5.6 and Sonnet 5.6 replace Opus 5.5 and Sonnet 5.5 everywhere: the
   orchestrator, the implementers and the launch flags. Tiers and effort levels
