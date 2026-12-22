@@ -77,6 +77,7 @@ of every PR, so the user can overrule it before work starts.
 - **Fable reviews rather than implements by default.** A review is a handful of
   turns and an implementation is hundreds, so Fable buys the most where a flaw
   is cheapest to catch: the plan and the PR. It implements only on escalation.
+  Astra then reviews alone: a second Fable would share the author's blind spots.
 - **Standard work is built at medium effort, Demanding at high.** Measured on
   Opus 5.5, on one well-specified task, two builds per effort: medium reached
   the same approved result in the same time for about a quarter less usage,

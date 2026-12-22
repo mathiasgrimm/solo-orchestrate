@@ -14,6 +14,8 @@ version, not `main`: `main` holds unreleased work.
 - Codex Astra 6.3 high replaces Sol 6.2 high for Light and Standard reviews, so
   Codex reviews every tier on one model. Demanding work still adds Fable 5.2.
 - Diagrams updated to match, with a single Codex marker.
+- The tier and run diagrams now say that Astra alone reviews an escalated PR, as
+  the tier table already did, and `SKILL.md` gives the reason.
 
 ## 0.4.2 - 2026-12-14
 
