@@ -184,8 +184,9 @@ If told to continue short-handed, say so in every summary and PR body.
    start too, so an update mid-run does not change the credit. In the skill
    folder (the one holding `SKILL.md`), check that
    `git -C <skill folder> remote get-url origin` is this skill's repository: a
-   copy inside another repository would report that repository's tag. Then read
-   `git -C <skill folder> describe --tags --dirty`.
+   copy inside another repository would report that repository's tag. Then
+   read, keeping to release tags:
+   `git -C <skill folder> describe --tags --dirty --match '[0-9]*.[0-9]*.[0-9]*'`.
 3. Name each process for what it is doing, with its tier:
    `Claude implementer [Opus 5.6 medium]: PR 3 (customers)`,
    `Codex: review PR #12 (orders)`. Workers rename themselves at each phase; you
@@ -380,7 +381,8 @@ with codex" does not cover the PRs.
   Take the version from the epic todo. With `-dirty` or commits after the tag
   (`0.5.0-2-gabc1234`), link to the tag and write
   `[solo-orchestrate 0.5.0](...), modified`. If the install folder is not a git
-  checkout of this skill, write
+  checkout of this skill, or that command finds no release tag (a clone without
+  tags), write
   `[solo-orchestrate](https://github.com/mathiasgrimm/solo-orchestrate), version unknown`.
 
   Confirm each running model (ask the agent, or check its launch command)
