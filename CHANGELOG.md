@@ -3,7 +3,7 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
-## Unreleased
+## 0.5.1 - 2026-12-23
 
 - PR bodies link to the solo-orchestrate version recorded in the epic todo at
   setup, on its own line below the tier.
