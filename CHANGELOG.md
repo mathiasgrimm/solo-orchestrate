@@ -3,6 +3,12 @@
 Versions follow [semantic versioning](https://semver.org). Install a tagged
 version, not `main`: `main` holds unreleased work.
 
+## Unreleased
+
+- PR bodies name the solo-orchestrate version that wrote them, with a link, on
+  its own line below the tier. The version is recorded in the epic todo at the
+  start of a run.
+
 ## 0.5.0 - 2026-12-22
 
 - Opus 5.6 and Sonnet 5.6 replace Opus 5.5 and Sonnet 5.5 everywhere: the

@@ -180,7 +180,12 @@ If told to continue short-handed, say so in every summary and PR body.
    verbatim and dated; that is the only place they live, apart from a
    sub-orchestrator's relayed copy (see section 7). Update status and body
    at each milestone (plan approved, PR opened, reviewed, merged, deployed,
-   verified), with links and evidence.
+   verified), with links and evidence. Record the skill version there at the
+   start too, so an update mid-run does not change the credit. In the skill
+   folder (the one holding `SKILL.md`), check that
+   `git -C <skill folder> remote get-url origin` is this skill's repository: a
+   copy inside another repository would report that repository's tag. Then read
+   `git -C <skill folder> describe --tags --dirty`.
 3. Name each process for what it is doing, with its tier:
    `Claude implementer [Opus 5.6 medium]: PR 3 (customers)`,
    `Codex: review PR #12 (orders)`. Workers rename themselves at each phase; you
@@ -357,7 +362,8 @@ with codex" does not cover the PRs.
   green", "merge and release once all good". Merging still needs no open
   blockers and green CI. "Don't merge anything" overrides every earlier grant.
 - PR bodies end with a credits table: one row per agent that ran, including
-  you, then the tier on the line below.
+  you, then the tier on the line below, then the skill version in its own
+  paragraph.
 
   ```markdown
   | Role | Agent | Model | Effort | Result |
@@ -367,7 +373,15 @@ with codex" does not cover the PRs.
   | Orchestrated | Claude | Opus 5.6 | high | Verified every finding |
 
   Tier: Standard.
+
+  Orchestrated with [solo-orchestrate 0.5.0](https://github.com/mathiasgrimm/solo-orchestrate/releases/tag/0.5.0).
   ```
+
+  Take the version from the epic todo. With `-dirty` or commits after the tag
+  (`0.5.0-2-gabc1234`), link to the tag and write
+  `[solo-orchestrate 0.5.0](...), modified`. If the install folder is not a git
+  checkout of this skill, write
+  `[solo-orchestrate](https://github.com/mathiasgrimm/solo-orchestrate), version unknown`.
 
   Confirm each running model (ask the agent, or check its launch command)
   before crediting it. Give a missing reviewer its own row, with the reason as
