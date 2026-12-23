@@ -186,7 +186,12 @@ If told to continue short-handed, say so in every summary and PR body.
    `git -C <skill folder> remote get-url origin` is this skill's repository: a
    copy inside another repository would report that repository's tag. Then
    read, keeping to release tags:
-   `git -C <skill folder> describe --tags --dirty --match '[0-9]*.[0-9]*.[0-9]*'`.
+
+   ```bash
+   git -C <skill folder> describe --tags --dirty \
+     --match '[0-9]*.[0-9]*.[0-9]*' --exclude '*[!0-9.]*' --exclude '*.*.*.*'
+   ```
+
 3. Name each process for what it is doing, with its tier:
    `Claude implementer [Opus 5.6 medium]: PR 3 (customers)`,
    `Codex: review PR #12 (orders)`. Workers rename themselves at each phase; you
